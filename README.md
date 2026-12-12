@@ -35,3 +35,5 @@ npm run dev              # http://localhost:5173
 ## API
 
 `GET /api/tasks?q=&status=` | `POST /api/tasks` | `PUT /api/tasks/:id` | `DELETE /api/tasks/:id` | `GET /api/tasks/stats`
+
+<!-- final project of software development  -->
