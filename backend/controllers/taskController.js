@@ -3,15 +3,17 @@ const Task = require("../models/Task");
 
 exports.list = async (req, res) => {
   const { q, status } = req.query;
-  const filter = {};
-  if (status && status !== "all") filter.status = status;
-  if (q) filter.title = { $regex: q, $options: "i" }; // search by title
+  const filter = { owner: req.user._id };
+  if (typeof status === "string" && status !== "all") filter.status = status;
+  if (typeof q === "string" && q) filter.title = { $regex: q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" };
   res.json(await Task.find(filter).sort({ createdAt: -1 }));
 };
 
 exports.create = async (req, res) => {
   try {
-    res.status(201).json(await Task.create(req.body));
+    const body = req.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : {};
+    const { title, notes, priority, status, dueDate } = body;
+    res.status(201).json(await Task.create({ owner: req.user._id, title, notes, priority, status, dueDate }));
   } catch (e) {
     res.status(400).json({ error: e.message });
   }
@@ -19,7 +21,16 @@ exports.create = async (req, res) => {
 
 exports.update = async (req, res) => {
   try {
-    const t = await Task.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+    const body = req.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : {};
+    const updates = {};
+    for (const field of ["title", "notes", "priority", "status", "dueDate"]) {
+      if (Object.hasOwn(body, field)) updates[field] = body[field];
+    }
+    const t = await Task.findOneAndUpdate(
+      { _id: req.params.id, owner: req.user._id },
+      updates,
+      { new: true, runValidators: true }
+    );
     if (!t) return res.status(404).json({ error: "Task not found" });
     res.json(t);
   } catch (e) {
@@ -28,13 +39,16 @@ exports.update = async (req, res) => {
 };
 
 exports.remove = async (req, res) => {
-  const t = await Task.findByIdAndDelete(req.params.id);
+  const t = await Task.findOneAndDelete({ _id: req.params.id, owner: req.user._id });
   if (!t) return res.status(404).json({ error: "Task not found" });
   res.json({ ok: true });
 };
 
-exports.stats = async (_req, res) => {
-  const rows = await Task.aggregate([{ $group: { _id: "$status", n: { $sum: 1 } } }]);
+exports.stats = async (req, res) => {
+  const rows = await Task.aggregate([
+    { $match: { owner: req.user._id } },
+    { $group: { _id: "$status", n: { $sum: 1 } } },
+  ]);
   const out = { todo: 0, doing: 0, done: 0 };
   rows.forEach((r) => (out[r._id] = r.n));
   res.json(out);
