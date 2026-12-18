@@ -35,8 +35,20 @@ npm run dev              # http://localhost:5173
 - Click the status button to cycle To do, In progress, Done.
 - Use Edit and Delete on each task; search and filter above the list.
 
+## Sample task data
+
+To add or refresh nine sample tasks across all statuses and priority levels in a local account, run this from the `backend` directory:
+
+```bash
+SEED_EMAIL=you@example.com npm run seed:tasks
+```
+
+The script only connects to a local MongoDB instance, preserves all existing tasks, and is safe to rerun. Sample tasks include due-today, upcoming, overdue, and no-due-date examples.
+
 ## API
 
 Authentication: `POST /api/auth/signup` | `POST /api/auth/login` | `POST /api/auth/logout` | `GET /api/auth/me`
 
 Tasks (signed-in sessions required): `GET /api/tasks?q=&status=` | `POST /api/tasks` | `PUT /api/tasks/:id` | `DELETE /api/tasks/:id` | `GET /api/tasks/stats`
+
+add some features
