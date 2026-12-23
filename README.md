@@ -50,3 +50,5 @@ The script only connects to a local MongoDB instance, preserves all existing tas
 Authentication: `POST /api/auth/signup` | `POST /api/auth/login` | `POST /api/auth/logout` | `GET /api/auth/me`
 
 Tasks (signed-in sessions required): `GET /api/tasks?q=&status=` | `POST /api/tasks` | `PUT /api/tasks/:id` | `DELETE /api/tasks/:id` | `GET /api/tasks/stats`
+
+contributor: Raushan Kumar Sah
