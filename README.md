@@ -50,3 +50,7 @@ The script only connects to a local MongoDB instance, preserves all existing tas
 Authentication: `POST /api/auth/signup` | `POST /api/auth/login` | `POST /api/auth/logout` | `GET /api/auth/me`
 
 Tasks (signed-in sessions required): `GET /api/tasks?q=&status=` | `POST /api/tasks` | `PUT /api/tasks/:id` | `DELETE /api/tasks/:id` | `GET /api/tasks/stats`
+
+## How it works
+
+The React frontend sends requests through `frontend/src/api.js` to the Express backend. Routes direct authentication and task requests to controllers, which use Mongoose models to interact with MongoDB. MongoDB-backed sessions support sign-in, and tasks are private to each user.
