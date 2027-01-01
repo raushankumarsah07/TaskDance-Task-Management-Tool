@@ -4,7 +4,7 @@ module.exports = async (req, res, next) => {
   if (!req.session.userId) return res.status(401).json({ error: "Please sign in to continue." });
 
   try {
-    const user = await User.findById(req.session.userId).select("_id name email");
+    const user = await User.findById(req.session.userId).select("_id name email sampleTasksSeeded");
     if (!user) {
       return req.session.destroy((error) => {
         if (error) return next(error);
