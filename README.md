@@ -30,6 +30,7 @@ npm run dev              # http://localhost:5173
 ## Usage
 
 - Create an account or sign in before accessing your workspace.
+- Accounts with no existing tasks start with twelve editable sample tasks across all statuses and priority levels. Existing tasks are preserved, and deleting the samples will not cause them to be recreated.
 - The first registered account adopts existing unowned tasks; new tasks belong to their creator.
 - Add a task with title, notes, priority and due date.
 - Click the status button to cycle To do, In progress, Done.
@@ -37,7 +38,7 @@ npm run dev              # http://localhost:5173
 
 ## Sample task data
 
-To add or refresh twelve sample tasks across all statuses and priority levels in a local account, run this from the `backend` directory:
+To add or refresh twelve sample tasks in a local account, run this from the `backend` directory:
 
 ```bash
 SEED_EMAIL=you@example.com npm run seed:tasks

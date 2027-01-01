@@ -1,6 +1,7 @@
 const bcrypt = require("bcryptjs");
 const Task = require("../models/Task");
 const User = require("../models/User");
+const { ensureSampleTasks } = require("../services/sampleTasks");
 
 const userPayload = (user) => ({
   id: user._id.toString(),
@@ -44,6 +45,7 @@ exports.register = async (req, res, next) => {
       );
     }
 
+    await ensureSampleTasks(user);
     await startSession(req, user._id);
     res.status(201).json({ user: userPayload(user) });
   } catch (error) {
@@ -64,6 +66,7 @@ exports.login = async (req, res, next) => {
     const passwordMatches = user && await bcrypt.compare(password, user.passwordHash);
     if (!passwordMatches) return res.status(401).json({ error: "Email or password is incorrect." });
 
+    await ensureSampleTasks(user);
     await startSession(req, user._id);
     res.json({ user: userPayload(user) });
   } catch (error) {
@@ -83,6 +86,11 @@ exports.logout = (req, res, next) => {
   });
 };
 
-exports.currentUser = (req, res) => {
-  res.json({ user: userPayload(req.user) });
+exports.currentUser = async (req, res, next) => {
+  try {
+    await ensureSampleTasks(req.user);
+    res.json({ user: userPayload(req.user) });
+  } catch (error) {
+    next(error);
+  }
 };
