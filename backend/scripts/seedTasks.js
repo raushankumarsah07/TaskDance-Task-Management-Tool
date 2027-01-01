@@ -37,6 +37,14 @@ const samples = [
     dueDate: null,
   },
   {
+    seedKey: "book-focus-time",
+    title: "Block time for focused work",
+    notes: "Reserve a quiet hour for the most important task.",
+    priority: "medium",
+    status: "todo",
+    dueDate: daysFromToday(3),
+  },
+  {
     seedKey: "design-dashboard-cards",
     title: "Sketch dashboard cards",
     notes: "Explore a few layouts before choosing one.",
@@ -61,6 +69,14 @@ const samples = [
     dueDate: null,
   },
   {
+    seedKey: "prepare-weekly-update",
+    title: "Prepare a weekly progress update",
+    notes: "Collect highlights, blockers, and next steps.",
+    priority: "medium",
+    status: "doing",
+    dueDate: daysFromToday(2),
+  },
+  {
     seedKey: "write-release-notes",
     title: "Write release notes",
     notes: "Highlight the improvements in this release.",
@@ -83,6 +99,14 @@ const samples = [
     priority: "low",
     status: "done",
     dueDate: null,
+  },
+  {
+    seedKey: "clean-inbox",
+    title: "Clear out the project inbox",
+    notes: "Archive finished threads and flag anything needing a reply.",
+    priority: "low",
+    status: "done",
+    dueDate: daysFromToday(-3),
   },
 ];
 

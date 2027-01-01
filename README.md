@@ -37,7 +37,7 @@ npm run dev              # http://localhost:5173
 
 ## Sample task data
 
-To add or refresh nine sample tasks across all statuses and priority levels in a local account, run this from the `backend` directory:
+To add or refresh twelve sample tasks across all statuses and priority levels in a local account, run this from the `backend` directory:
 
 ```bash
 SEED_EMAIL=you@example.com npm run seed:tasks
